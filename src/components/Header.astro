@@ -1,0 +1,67 @@
+---
+import FutureLink from "./FutureLink.astro";
+import WaIcon from "./WaIcon.astro";
+import { Image } from "astro:assets";
+import markLight from "../assets/img/mark-light.webp";
+import { NAV, OTHER_LANGS, wa, MSG, INSTAGRAM, NOTE_FUTURE } from "../data/site";
+---
+<header class="site-header" data-header data-rec="R-002">
+  <div class="site-header__inner container">
+    <a class="brand" href="#top" aria-label="IR BARKAD — на початок сторінки">
+      <Image src={markLight} alt="" width={40} height={40} class="brand__mark" loading="eager" />
+      <span class="brand__name">IR BARKAD</span>
+    </a>
+    <nav class="nav" aria-label="Розділи сторінки">
+      <ul class="nav__list">
+        {NAV.map((n) => <li><a class="nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <details class="lang" data-lang>
+      <summary class="lang__current" aria-label="Мова: українська. Інші мови">UK</summary>
+      <ul class="lang__list">
+        {OTHER_LANGS.map((l) => <li><FutureLink note={NOTE_FUTURE} class="lang__item">{l}</FutureLink></li>)}
+      </ul>
+    </details>
+    <a class="btn btn--gold btn--header" href={wa(MSG.general)} target="_blank" rel="noopener" aria-label="Написати у WhatsApp (відкриється нова вкладка)">
+      <WaIcon /><span class="btn--header__text">WhatsApp</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Меню</span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <nav aria-label="Розділи сторінки (мобільне меню)">
+      <ul class="mobile-menu__list">
+        {NAV.map((n) => <li><a class="mobile-menu__link" href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--gold btn--block" href={wa(MSG.general)} target="_blank" rel="noopener"><WaIcon />Написати у WhatsApp</a>
+      <a class="text-link" href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram @irbarkad (відкриється нова вкладка)">Instagram @irbarkad</a>
+    </div>
+  </div>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const setOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+    document.documentElement.classList.toggle("menu-open", open);
+  };
+  toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  menu?.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") { setOpen(false); toggle.focus(); }
+  });
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
+  const onScroll = () => header?.classList.toggle("is-compact", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  // Close language list on outside click.
+  const lang = document.querySelector<HTMLDetailsElement>("[data-lang]");
+  document.addEventListener("click", (e) => { if (lang?.open && !lang.contains(e.target as Node)) lang.open = false; });
+</script>

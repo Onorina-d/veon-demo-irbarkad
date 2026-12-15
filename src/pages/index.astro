@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/sections/Hero.astro";
+import Projects from "../components/sections/Projects.astro";
+import Residences from "../components/sections/Residences.astro";
+import Progress from "../components/sections/Progress.astro";
+import Company from "../components/sections/Company.astro";
+import Invest from "../components/sections/Invest.astro";
+import Contacts from "../components/sections/Contacts.astro";
+import { INSTAGRAM, WA_NUMBER } from "../data/site";
+
+const title = "Квартири в Калельї та Бланесі від забудовника | IR BARKAD";
+const description = "Edifici Balmes & Guimerà у Калельї та Edifici Extremadura у Бланесі: 1–3 спальні, тераси, паркінг. Напишіть у WhatsApp — надішлемо ціни й планування.";
+const site = import.meta.env.PUBLIC_SITE_URL as string | undefined;
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "IR BARKAD",
+  legalName: "IR BARKAD S.L.",
+  taxID: "B16703399",
+  sameAs: [INSTAGRAM],
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: `+${WA_NUMBER}` },
+  ...(site ? { url: site } : {}),
+};
+---
+<Base lang="uk" title={title} description={description} canonical={site ? new URL("/", site).href : undefined}>
+  <Fragment slot="head">
+    {site && <link rel="alternate" hreflang="uk" href={new URL("/", site).href} />}
+    {site && <link rel="alternate" hreflang="x-default" href={new URL("/", site).href} />}
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Projects />
+  <Residences />
+  <Progress />
+  <Company />
+  <Invest />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

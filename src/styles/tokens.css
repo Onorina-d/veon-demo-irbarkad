@@ -1,0 +1,70 @@
+/* Hallmark · shape: alternating fields (blue houses / white facts), 12-col asymmetric 7/5 · genre: modern-minimal · theme: custom · job: buy · idea: "Кожен будинок — з точністю до поверху й до місяця" · vibe: "точний, спокійний, будівельний, синьо-золотий"
+ * paper: #14274A / #FFFFFF (mid) · accent: #E3B341 · display: Geologica · body: IBM Plex Sans · hero: синє поле з H1 і WhatsApp, рендер Balmes смугою з лінією готовності (етап 5 з 6) · nav: sticky blue bar, 6 anchors, language code, WhatsApp · footer: compact blue, monogram, requisites, anchors · surface: absolute · imagery: client photos · signature: фасад-навігатор Edifici Extremadura 3×8 і золота лінія готовності
+ * axes: mid/grotesk/chromatic-amber · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (renders, low-res 1280 hero), hero strip capped at 1440 and captioned «Візуалізація» */
+/* Hallmark · waive 11 · .pcard img scale(1.03) on hover · approved client concept motion effect 3 asks for this render zoom on project cards, reduced motion removes it */
+/* Hallmark · waive 7b · #FFFFFF paper · approved client concept palette lists pure white #FFFFFF as the facts field alternating with the logo blue */
+/* Client design tokens — from design/concept.md (veon-concept). Breakpoints: 768px (tablet), 1024px (desktop). */
+:root {
+  /* palette */
+  --c-field: #14274A;          /* blue field, text on white */
+  --c-field-surface: #1F3561;  /* logo blue, card surface on field */
+  --c-gold: #E3B341;           /* readiness line, CTA on blue, focus on blue — never on white */
+  --c-paper: #FFFFFF;
+  --c-paper-2: #F6F5F2;
+  --c-muted: #5B6475;          /* secondary text on white */
+  --c-muted-dark: #A9B4C8;     /* secondary text on blue */
+  --c-line: #D9DCE3;
+  --c-line-dark: #2C4373;
+
+  --color-bg: var(--c-paper);
+  --color-text: var(--c-field);
+  --color-accent: var(--c-gold);
+
+  /* type */
+  --font-display: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-25: clamp(1.25rem, 1.1rem + 0.6vw, 1.5625rem);
+  --fs-39: clamp(1.75rem, 1.3rem + 1.9vw, 2.4375rem);
+  --fs-61: clamp(2.5rem, 1.6rem + 3.6vw, 3.8125rem);
+  --fs-h2: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem);
+  --fs-h1: clamp(2.25rem, 1.3rem + 4.2vw, 3.8rem);
+  --lh-tight: 1.08;
+  --lh-head: 1.15;
+  --lh-body: 1.55;
+
+  /* space (multiples of 8) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 2.5rem;
+  --s-6: 3rem;
+  --s-8: 4rem;
+  --s-12: 6rem;
+  --s-16: 8rem;
+  --section-y: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --space: clamp(1.5rem, 0.6rem + 3vw, 4rem); /* container gutters 24 / 40 / 64 */
+  --gap: 1.5rem;
+  --container: 1280px;
+
+  /* shape */
+  --radius: 4px;
+  --border: 1px;
+  --btn-h: 52px;
+  --tap: 44px;
+  --line-h: 2px;
+  --header-h: 64px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-line: 900ms;
+}
+@media (min-width: 1024px) { :root { --header-h: 80px; } }
+@media (max-width: 767px) { :root { --dur-line: 600ms; } }

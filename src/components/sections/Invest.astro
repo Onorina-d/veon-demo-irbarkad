@@ -1,0 +1,32 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import WaIcon from "../WaIcon.astro";
+import { INVEST_STEPS, wa, MSG, NOTE_FUTURE } from "../../data/site";
+---
+<Section id="invest" class="section field invest" rec="R-006">
+  <div class="container">
+    <div class="invest__head">
+      <h2 data-reveal>Інвесторам: від ділянки до ключів</h2>
+      <p class="section__lead">Ми співпрацюємо з приватними інвесторами у реалізації житлових проєктів на Коста-Брава — від придбання ділянки й будівництва до продажу. Умови поточних і майбутніх проєктів обговорюємо особисто.</p>
+    </div>
+    <ol class="route" data-line>
+      {INVEST_STEPS.map((s, i) => (
+        <li class="route__step" style={`--i:${i}`}>
+          <span class="route__n tnum">{s.n}</span>
+          <h3 class="route__name">{s.name}</h3>
+          <p class="route__text">{s.text}</p>
+        </li>
+      ))}
+      <li class="route__step route__step--proof">
+        <span class="route__n">Ключі</span>
+        <h3 class="route__name">Palafolls</h3>
+        <p class="route__text">11 осель — все продано.</p>
+      </li>
+    </ol>
+    <div class="invest__actions">
+      <a class="btn btn--gold btn--lg" href={wa(MSG.invest)} target="_blank" rel="noopener" aria-label="Обговорити інвестиції у WhatsApp (відкриється нова вкладка)"><WaIcon />Обговорити інвестиції</a>
+      <FutureLink note={NOTE_FUTURE} class="btn-future">Детальніше для інвесторів</FutureLink>
+    </div>
+  </div>
+</Section>

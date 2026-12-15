@@ -1,0 +1,147 @@
+---
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import WaIcon from "../WaIcon.astro";
+import plan from "../../assets/img/ag-3-2-plan.webp";
+import {
+  EXTREMADURA_UNITS, BALMES_UNITS, wa, MSG, NOTE_FUTURE, UNKNOWN,
+  bedsLabel, bathsLabel, outdoorLabel, floorLabel, type Unit,
+} from "../../data/site";
+
+const floors = [3, 2, 1];
+const byFloor = (f: number) => EXTREMADURA_UNITS.filter((u) => u.floor === f);
+const featured = EXTREMADURA_UNITS.find((u) => u.code === "EE-3-7")!;
+const summary = (u: Unit) =>
+  [floorLabel(u.floor), bedsLabel(u.beds), bathsLabel(u.baths), outdoorLabel(u.outdoor) + (u.outdoorArea ? ` ${u.outdoorArea}` : "")].join(", ");
+const total = EXTREMADURA_UNITS.length + BALMES_UNITS.length;
+const unitsJson = JSON.stringify(EXTREMADURA_UNITS);
+---
+<Section id="residences" class="section field residences" rec="R-004">
+  <div class="container">
+    <div class="section__head">
+      <h2 data-reveal>Оберіть квартиру на фасаді</h2>
+      <p class="section__lead">Квартири двох будинків у продажу — за каталогом IR BARKAD. Клітинка — це реальна квартира Edifici Extremadura: поверх і номер у коді. Ціна — за запитом: у WhatsApp надішлемо ціну, планування й наявність.</p>
+    </div>
+
+    <div class="filters" data-filters aria-label="Фільтри квартир" role="group">
+      <div class="filters__group" role="group" aria-labelledby="f-project">
+        <span class="filters__label" id="f-project">Проєкт</span>
+        <button type="button" class="chip" data-filter="project" data-value="all" aria-pressed="true">Усі</button>
+        <button type="button" class="chip" data-filter="project" data-value="ee" aria-pressed="false">Extremadura, Бланес</button>
+        <button type="button" class="chip" data-filter="project" data-value="bg" aria-pressed="false">Balmes &amp; Guimerà, Калелья</button>
+      </div>
+      <div class="filters__group" role="group" aria-labelledby="f-beds">
+        <span class="filters__label" id="f-beds">Спальні</span>
+        <button type="button" class="chip" data-filter="beds" data-value="all" aria-pressed="true">Усі</button>
+        <button type="button" class="chip" data-filter="beds" data-value="1" aria-pressed="false">1</button>
+        <button type="button" class="chip" data-filter="beds" data-value="2" aria-pressed="false">2</button>
+        <button type="button" class="chip" data-filter="beds" data-value="3" aria-pressed="false">3</button>
+      </div>
+      <div class="filters__group" role="group" aria-labelledby="f-out">
+        <span class="filters__label" id="f-out">Простір надворі</span>
+        <button type="button" class="chip" data-filter="outdoor" data-value="all" aria-pressed="true">Усі</button>
+        <button type="button" class="chip" data-filter="outdoor" data-value="terrace" aria-pressed="false">Тераса</button>
+        <button type="button" class="chip" data-filter="outdoor" data-value="balcony" aria-pressed="false">Балкон</button>
+      </div>
+      <p class="filters__count" aria-live="polite" data-count>Показано квартир: {total} з {total}</p>
+    </div>
+
+    <div class="res__grid">
+      <div class="facade-wrap" data-block="ee">
+        <div class="facade__head">
+          <h3>Edifici Extremadura <span class="muted">, Бланес</span></h3>
+          <p class="muted facade__hint">3 поверхи × 8 квартир. Оберіть вікно.</p>
+        </div>
+        <div class="floor-tabs" role="group" aria-label="Поверх">
+          {floors.map((f) => <button type="button" class="chip chip--floor" data-floor-tab={f} aria-pressed={f === 3 ? "true" : "false"}>Поверх {f}</button>)}
+        </div>
+        <div class="facade" data-facade data-active-floor="3">
+          {floors.map((f) => (
+            <div class="facade__floor" data-floor={f}>
+              <span class="facade__floor-label" aria-hidden="true">{f}</span>
+              <ul class="facade__cells">
+                {byFloor(f).map((u) => (
+                  <li>
+                    <button type="button" class="cell" data-unit={u.code} data-project="ee" data-beds={u.beds} data-outdoor={u.outdoor}
+                      aria-pressed={u.code === featured.code ? "true" : "false"} aria-label={`${u.code}: ${summary(u)}`}>
+                      <span class="cell__code">{u.code.slice(3)}</span>
+                      <span class="cell__beds" aria-hidden="true">{u.beds} сп.</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div class="facade__ground" aria-hidden="true">паркінг на 30 місць</div>
+        </div>
+        <ul class="facade__legend muted" aria-hidden="true">
+          <li><span class="sw sw--on"></span>обрана</li><li><span class="sw"></span>вільна</li><li><span class="sw sw--off"></span>не відповідає фільтру</li>
+        </ul>
+      </div>
+
+      <aside class="unit-panel" data-panel aria-live="polite" aria-label="Обрана квартира">
+        <div class="unit-panel__inner" data-panel-inner>
+          <p class="unit-panel__project muted">Edifici Extremadura, Бланес</p>
+          <p class="unit-panel__code tnum" data-p="code">{featured.code}</p>
+          <dl class="specs">
+            <div><dt>Поверх</dt><dd data-p="floor">{featured.floor}</dd></div>
+            <div><dt>Спальні</dt><dd data-p="beds">{featured.beds}</dd></div>
+            <div><dt>Санвузли</dt><dd data-p="baths">{featured.baths ?? UNKNOWN}</dd></div>
+            <div><dt data-p="outdoorName">{outdoorLabel(featured.outdoor)}</dt><dd data-p="outdoorArea">{featured.outdoorArea ?? "площа: " + UNKNOWN}</dd></div>
+            <div><dt>Загальна площа</dt><dd data-p="total">{featured.totalArea ?? UNKNOWN}</dd></div>
+            <div><dt>Ціна</dt><dd>за запитом</dd></div>
+          </dl>
+          <a class="btn btn--gold btn--lg btn--block" data-p="wa" href={wa(MSG.unit(featured.code))} target="_blank" rel="noopener"><WaIcon /><span data-p="cta">Запитати ціну {featured.code}</span></a>
+          <p class="unit-panel__note muted">Відповідаємо протягом одного робочого дня: ціна, планування, наявність.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="balmes-list" data-block="bg">
+      <div class="facade__head">
+        <h3>Edifici Balmes &amp; Guimerà <span class="muted">, Калелья</span></h3>
+        <p class="muted facade__hint">Вільні квартири. Площу окремих квартир уточнюйте.</p>
+      </div>
+      <ul class="units">
+        {BALMES_UNITS.map((u) => (
+          <li class="unit-row" data-unit-row data-project="bg" data-beds={u.beds} data-outdoor={u.outdoor}>
+            <span class="unit-row__code tnum">{u.code}{u.duplex && <span class="unit-row__tag">дуплекс</span>}</span>
+            <ul class="unit-row__specs"><li>{floorLabel(u.floor)}</li><li>{bedsLabel(u.beds)}</li><li>{u.baths === null ? `санвузли: ${UNKNOWN}` : bathsLabel(u.baths)}</li><li>{outdoorLabel(u.outdoor)}</li></ul>
+            <span class="unit-row__price">Ціна за запитом</span>
+            <a class="btn btn--gold unit-row__btn" href={wa(MSG.unit(u.code))} target="_blank" rel="noopener" aria-label={`Запитати ціну ${u.code} у WhatsApp (відкриється нова вкладка)`}><WaIcon />Запитати ціну</a>
+          </li>
+        ))}
+      </ul>
+      <figure class="featured">
+        <div class="featured__media">
+          <Picture src={plan} formats={["avif"]} fallbackFormat="webp" widths={[400, 700, 1100]} sizes="(min-width: 1024px) 480px, 100vw" alt="Планування дуплекса AG-3-2 з терасою на даху, Edifici Balmes & Guimerà" loading="lazy" />
+        </div>
+        <figcaption class="featured__body">
+          <p class="muted">Обрана колекція Balmes &amp; Guimerà</p>
+          <p class="featured__code tnum">Дуплекс AG-3-2</p>
+          <p>Просторі інтер’єри і приватна тераса на даху.</p>
+          <dl class="specs specs--row">
+            <div><dt>Спальні</dt><dd>3</dd></div>
+            <div><dt>Тераса</dt><dd>66,3 m²</dd></div>
+            <div><dt>Загальна площа</dt><dd>119,3 m²</dd></div>
+          </dl>
+          <p class="muted">Наявність уточнюйте.</p>
+          <a class="btn btn--ghost-dark" href={wa(MSG.unit("AG-3-2"))} target="_blank" rel="noopener" aria-label="Запитати про дуплекс AG-3-2 у WhatsApp (відкриється нова вкладка)"><WaIcon />Запитати AG-3-2</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="res-empty" data-empty hidden>
+      <p>Немає вільних квартир за цими параметрами — напишіть нам, підберемо.</p>
+      <a class="btn btn--gold" href={wa(MSG.general)} target="_blank" rel="noopener"><WaIcon />Написати у WhatsApp</a>
+    </div>
+
+    <p class="res__more"><FutureLink note={NOTE_FUTURE}>Повний підбір з плануваннями</FutureLink></p>
+  </div>
+  <script is:inline type="application/json" id="ee-units" set:html={unitsJson}></script>
+</Section>
+<script>
+  import { initResidences } from "../../scripts/residences";
+  initResidences();
+</script>

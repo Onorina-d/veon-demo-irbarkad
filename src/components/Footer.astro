@@ -1,0 +1,29 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { Image } from "astro:assets";
+import markLight from "../assets/img/mark-light.webp";
+import { NAV, wa, MSG, INSTAGRAM, WA_DISPLAY, NOTE_FUTURE } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer field" data-rec="R-007">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand" href="#top" aria-label="IR BARKAD — на початок сторінки">
+        <Image src={markLight} alt="" width={48} height={48} class="brand__mark" loading="lazy" />
+        <span class="brand__name">IR BARKAD</span>
+      </a>
+      <p class="muted">Девелопер житлової нерухомості</p>
+      <p class="site-footer__legal">IR BARKAD S.L., NIF B16703399<br />Calle Aragó, 231, bajos, 08007 Barcelona — юридична адреса</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Розділи сторінки (футер)">
+      <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-footer__contact">
+      <a class="site-footer__wa" href={wa(MSG.general)} target="_blank" rel="noopener" aria-label={`WhatsApp ${WA_DISPLAY} (відкриється нова вкладка)`}>WhatsApp {WA_DISPLAY}</a>
+      <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram @irbarkad (відкриється нова вкладка)">Instagram @irbarkad</a>
+      <FutureLink note={NOTE_FUTURE}>Галерея проєктів</FutureLink>
+      <FutureLink note={NOTE_FUTURE}>Політика конфіденційності</FutureLink>
+    </div>
+  </div>
+  <div class="container site-footer__bottom"><p>© {year} IR BARKAD S.L.</p></div>
+</footer>

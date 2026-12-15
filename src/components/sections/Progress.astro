@@ -1,0 +1,56 @@
+---
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import ReadinessLine from "../ReadinessLine.astro";
+import interior from "../../assets/img/site-interior.webp";
+import brick from "../../assets/img/site-brickwork.webp";
+import { BALMES_STAGES, STATUS_LABEL, NOTE_FUTURE } from "../../data/site";
+---
+<Section id="progress" class="section paper progress" rec="R-005">
+  <div class="container">
+    <div class="progress__top">
+      <div class="section__head">
+        <h2 data-reveal>Хід будівництва Edifici Balmes &amp; Guimerà</h2>
+        <p class="section__lead">Калелья. Поточний статус: тривають внутрішні роботи — механічні та електричні мережі, сантехніка, перегородки. Дані сайту, останнє оновлення — жовтень 2026.</p>
+      </div>
+      <dl class="progress__kpi">
+        <div><dt>Етап</dt><dd class="big-num tnum">5/6</dd></div>
+        <div><dt>Планована здача</dt><dd class="big-num tnum">10.2026</dd></div>
+      </dl>
+    </div>
+    <ReadinessLine value={5 / 6} label="Етап 5 з 6 — оздоблення" class="progress__line" />
+    <ol class="stages">
+      {BALMES_STAGES.map((s, i) => (
+        <li class:list={["stage", `stage--${s.status}`]} data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <span class="stage__n">{s.n}. {s.name}</span>
+          <span class="stage__date tnum">{s.date}</span>
+          <span class="stage__status">{STATUS_LABEL[s.status]}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="progress__bottom">
+      <div class="progress__photos">
+        <figure>
+          <Picture src={brick} formats={["avif"]} fallbackFormat="webp" widths={[360, 600]} sizes="(min-width: 1024px) 300px, 50vw" alt="Будмайданчик Edifici Balmes & Guimerà: цегляні перегородки та сходи" loading="lazy" />
+          <figcaption class="caption">Фото з будмайданчика, вересень 2025</figcaption>
+        </figure>
+        <figure>
+          <Picture src={interior} formats={["avif"]} fallbackFormat="webp" widths={[360, 600]} sizes="(min-width: 1024px) 300px, 50vw" alt="Будмайданчик Edifici Balmes & Guimerà: внутрішні роботи в квартирі" loading="lazy" />
+          <figcaption class="caption">Фото з будмайданчика, липень 2026</figcaption>
+        </figure>
+      </div>
+      <div class="progress__other">
+        <h3>Edifici Extremadura, Бланес</h3>
+        <p>Архітектурний проєкт погоджено, проєкт на підготовчій стадії.</p>
+        <ReadinessLine value={0.005} label="0,5% готово" />
+        <dl class="specs specs--row specs--light">
+          <div><dt>Найраніший старт</dt><dd class="tnum">03.2027</dd></div>
+          <div><dt>Планове завершення</dt><dd class="tnum">03.2029</dd></div>
+        </dl>
+        <p class="muted">Старт — за умови підтвердження. Дані сайту, оновлення — жовтень 2026.</p>
+        <p><FutureLink note={NOTE_FUTURE}>Фото будівництва</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</Section>

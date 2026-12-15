@@ -1,0 +1,13 @@
+---
+// «Лінія готовності»: thin track with a fill whose length equals the real state of the project.
+// value: 0..1. The number is always shown as text next to it (label).
+interface Props { value: number; label: string; tone?: "dark" | "light"; dashed?: boolean; class?: string; id?: string; }
+const { value, label, tone = "light", dashed = false, class: cls, id } = Astro.props;
+const v = Math.max(0, Math.min(1, value));
+---
+<div class:list={["rl", `rl--${tone}`, { "rl--dashed": dashed }, cls]} data-line id={id}>
+  <div class="rl__track" role="img" aria-label={label}>
+    <span class="rl__fill" style={`--v:${v}`}></span>
+  </div>
+  <p class="rl__label">{label}</p>
+</div>

@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import reprom from "../../assets/img/reprom.webp";
+import tarradellas from "../../assets/img/tarradellas.webp";
+import { COMPANY_NUMBERS, NOTE_FUTURE } from "../../data/site";
+---
+<Section id="company" class="section paper-2 company" rec="R-005">
+  <div class="container">
+    <div class="section__head">
+      <h2 data-reveal>IR BARKAD у цифрах</h2>
+      <p class="section__lead">Від придбання ділянки до завершеного житлового проєкту IR BARKAD веде весь процес із акцентом на дисциплінованому виконанні.</p>
+    </div>
+    <dl class="numbers">
+      {COMPANY_NUMBERS.map((n) => (
+        <div class="numbers__item"><dt>{n.label}</dt><dd class="big-num tnum">{n.value}</dd></div>
+      ))}
+    </dl>
+    <div class="partners">
+      <h3 class="partners__title">Партнери</h3>
+      <ul class="partners__list">
+        <li class="partner">
+          <Image src={reprom} alt="Reprom Servicios y Contratas — логотип" width={160} height={130} loading="lazy" class="partner__logo" />
+          <div><p class="partner__name">Reprom Servicios y Contratas</p><p class="muted">Партнер з будівництва: відповідає за будівельні роботи та здачу об’єктів.</p></div>
+        </li>
+        <li class="partner">
+          <Image src={tarradellas} alt="Finques Tarradellas — логотип" width={200} height={71} loading="lazy" class="partner__logo" />
+          <div><p class="partner__name">Finques Tarradellas</p><p class="muted">Партнер з розвитку та продажів, досвід на місцевому ринку нерухомості.</p></div>
+        </li>
+      </ul>
+    </div>
+    <div class="company__legal">
+      <ul class="legal-list"><li><strong>IR BARKAD S.L.</strong></li><li>NIF B16703399</li><li>Працює з 2021 року</li></ul>
+      <FutureLink note={NOTE_FUTURE}>Про компанію</FutureLink>
+    </div>
+  </div>
+</Section>
